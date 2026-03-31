@@ -1,0 +1,1021 @@
+/* ===============================
+   🔹 NAVBAR BASE
+=============================== */
+
+body {
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.layout-navbar {
+  position: fixed;
+  top: 12px;
+  left: calc(250px + 24px);
+  right: 24px;
+  height: 60px;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 1100; /* above content but below expanded sidebar */
+  transition: left 0.3s ease, width 0.3s ease;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+}
+.layout-wrapper.layout-menu-collapsed .layout-navbar {
+  left: calc(80px + 24px);
+}
+
+/* Top blur strip */
+.top-blur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 12px; /* the space above navbar */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255,255,255,0.4);
+  z-index: 2000;
+  pointer-events: none; /* so it doesn't block clicks */
+}
+/* Gap between sidebar and navbar */
+:root {
+  --sidebar-gap: 16px;
+}
+
+/* Sidebar expanded */
+.layout-navbar.sidebar-expanded {
+  left: calc(250px + 24px);
+  width: calc(100% - 250px - 48px);
+}
+
+/* Sidebar collapsed */
+.layout-navbar.sidebar-collapsed {
+  left: calc(80px + 24px);
+  width: calc(100% - 80px - 48px);
+}
+
+
+/* Hovered sidebar (collapsed + hover) */
+.layout-navbar.sidebar-hovered {
+  left: calc(250px + 24px);
+  width: calc(100% - 250px - 48px);
+}
+
+
+.layout-wrapper.layout-menu-collapsed .layout-menu.hovered ~ .layout-navbar {
+  left: calc(250px + 24px);
+}
+
+.layout-wrapper.layout-menu-collapsed 
+.layout-menu.hovered + .layout-page 
+.layout-navbar {
+  left: calc(250px + 24px);
+  width: calc(100% - 250px - 48px);
+}
+/* ===============================
+   🔹 PAGE CONTENT PADDING
+=============================== */
+.layout-wrapper {
+  padding-top: 82px; /* equal to navbar height */
+}
+
+/* ===============================
+   🔹 SIDEBAR BASE
+=============================== */
+.layout-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 250px;
+  z-index: 1050; /* above navbar */
+  transition: width 0.3s ease;
+  overflow: visible;
+}
+
+/* Collapsed sidebar */
+.layout-menu.layout-menu-collapsed {
+  width: 80px;
+}
+
+/* Hover expand */
+.layout-menu.layout-menu-collapsed.hovered {
+  z-index: 1000;
+}
+
+/* ===============================
+   🔹 NAVBAR ICONS FLEX
+=============================== */
+.navbar-nav.flex-row {
+  display: flex !important;
+  align-items: center;     /* vertical alignment */
+  gap: 0.75rem;            /* spacing between icons */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each nav-item icon wrapper */
+.navbar-nav.flex-row .nav-item {
+  position: relative;      /* needed for absolute dropdown */
+  display: flex;
+  align-items: center;
+}
+
+/* Dropdown menus absolute (floating over other icons) */
+.navbar-nav.flex-row .dropdown-menu {
+  position: absolute !important;
+  top: 100%;               /* below icon */
+  right: 0;
+  display: none;
+  min-width: 180px;
+  z-index: 2000;
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+  padding: 0.5rem 0;
+}
+
+/* Show dropdown */
+.navbar-nav.flex-row .dropdown.show > .dropdown-menu,
+.navbar-nav.flex-row .nav-item.show > .dropdown-menu {
+  display: block;
+}
+
+/* Icon size uniformity */
+.navbar-nav.flex-row .nav-link .icon-base {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* Search input wrapper */
+.navbar-search-wrapper .nav-item {
+  display: flex;
+  align-items: center;
+}
+
+/* Dropdown items spacing */
+.dropdown-menu .dropdown-item {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+/* Optional: dropdown menu scroll for long lists */
+.scrollable-container {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+/* ===============================
+   🔹 BUTTONS & BADGES
+=============================== */
+.btn-label-primary {
+  background-color: #50A9E9;
+  color: #fff;
+  border: 1px solid #50A9E9;
+}
+.btn-label-primary:hover {
+  background-color: #5a5fe7;
+  border-color: #5a5fe7;
+}
+
+/* ===============================
+   🔹 AVATARS
+=============================== */
+.avatar {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===============================
+   🔹 RESPONSIVE FIXES
+=============================== */
+@media (max-width: 992px) {
+  .col-xxl-8, .col-xxl-4 { flex: 0 0 100%; max-width: 100%; }
+  .col-lg-6 { flex: 0 0 50%; max-width: 50%; }
+  .navbar-nav.flex-row { gap: 0.5rem; }
+}
+
+.dropdown-shortcuts-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.dropdown-shortcuts-item {
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.dropdown-shortcuts-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  font-size: 1.25rem;
+  background: #f4f6f9;
+}
+
+/* Grid layout: 2 columns x 4 rows */
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 80px; /* height of each shortcut */
+  gap: 1rem;
+  max-height: 360px; /* 4 rows visible */
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+/* Each shortcut item */
+.shortcut-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #f8f9fa;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.shortcut-item:hover {
+  background-color: #e9ecef;
+}
+
+.shortcut-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shortcut-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+/* Grid layout: 2 columns x 4 rows */
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 80px; /* height of each shortcut */
+  gap: 1rem;
+  max-height: 360px; /* 4 rows visible */
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+/* Each shortcut item */
+.shortcut-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #f8f9fa;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.shortcut-item:hover {
+  background-color: #e9ecef;
+}
+
+.shortcut-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shortcut-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+/* ============================
+   Navbar Dropdowns
+============================ */
+
+/* General dropdown */
+.navbar-dropdown .dropdown-menu {
+  width: 320px;
+  max-height: 480px; /* Adjust for scrollbar */
+  overflow-y: auto;
+  border-radius: 0.625rem;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Header of dropdown */
+.dropdown-menu-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e4e7eb;
+}
+
+.dropdown-header h6 {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.dropdown-notifications-all i {
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Notifications list */
+.dropdown-notifications-list {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.dropdown-notifications-item {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+.dropdown-notifications-item:hover {
+  background-color: #f1f3f5;
+}
+
+.dropdown-notifications-item .avatar {
+  width: 40px;
+  height: 40px;
+}
+
+.dropdown-notifications-actions a {
+  margin-left: 0.5rem;
+  cursor: pointer;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+  background-color: #ff3e1d;
+}
+.badge-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background-color: #ff3e1d;
+  border-radius: 50%;
+  display: inline-block;
+}
+/* Footer */
+.dropdown-menu .d-grid a.btn {
+  justify-content: center;
+}
+
+/* ============================
+   Shortcuts 2x4 Grid
+============================ */
+
+.dropdown-shortcuts-list {
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.dropdown-shortcuts-item {
+  text-align: center;
+  padding: 1rem 0.5rem;
+}
+
+.dropdown-shortcuts-icon {
+  width: 60px;
+  height: 60px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  background-color: #f1f3f5;
+}
+
+.dropdown-shortcuts-item h6 {
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.dropdown-shortcuts-item small {
+  display: block;
+  color: #6c757d;
+  font-size: 0.75rem;
+}
+
+/* 2x4 layout */
+.dropdown-shortcuts-list .row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.dropdown-shortcuts-list .col {
+  width: 50%; /* 2 columns */
+  margin-bottom: 1rem;
+}
+
+/* Scrollbar styling */
+.scrollable-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollable-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.scrollable-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+/* Notifications dropdown container */
+.nav-item.dropdown-notifications .dropdown-menu {
+  flex-direction: column;
+  width: 350px;       
+  max-height: 500px;  
+  padding: 0;
+  display: none; /* default hidden */
+}
+.nav-item.dropdown-notifications.show .dropdown-menu {
+  display: flex;  /* only show when open */
+}
+/* Header sticky at top */
+.dropdown-menu-header {
+  position: sticky;
+  top: 0;
+  background-color: #f8f9fa;
+  z-index: 10;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+/* Notifications list scrollable */
+.dropdown-notifications-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  max-height: 360px; /* adjust as needed */
+  padding: 0;
+}
+
+/* Individual notification item */
+.dropdown-notifications-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  border-bottom: 1px solid #eaeaea;
+  transition: background 0.2s;
+}
+
+.dropdown-notifications-item:hover {
+  background-color: #f1f3f5;
+}
+
+.dropdown-notifications-item .avatar {
+  width: 40px;
+  height: 40px;
+  margin-right: 0.75rem;
+}
+
+.dropdown-notifications-actions a {
+  margin-left: 0.5rem;
+  cursor: pointer;
+}
+
+/* Footer sticky at bottom */
+.nav-item.dropdown-notifications .dropdown-notifications-footer {
+  position: sticky;
+  bottom: 0;
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  border-top: 1px solid #eaeaea;
+  background-color: #fff;
+}
+
+.nav-item.dropdown-notifications .dropdown-notifications-footer a.btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Scrollbar styling */
+.dropdown-notifications-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropdown-notifications-list::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 3px;
+}
+
+.dropdown-notifications-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Navbar Flex */
+.navbar-nav.flex-row {
+  display: flex !important;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Nav-item wrapper */
+.nav-item.dropdown-user {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Dropdown menu */
+.nav-item.dropdown-user .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: none;
+  min-width: 220px;
+  background-color: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  padding: 0.5rem 0;
+  z-index: 2000;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateY(10px);
+  opacity: 0;
+}
+
+/* Show dropdown */
+.nav-item.dropdown-user.show .dropdown-menu {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dropdown items */
+.dropdown-item {
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  color: #495057;
+  transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: #f1f3f5;
+}
+
+/* Dividers */
+.dropdown-divider {
+  height: 1px;
+  margin: 0.5rem 0;
+  background-color: #eaeaea;
+}
+
+/* Avatar */
+.avatar {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Badge */
+.badge {
+  font-size: 0.65rem;
+  padding: 0.25em 0.5em;
+}
+
+/* Red dot for unread notifications */
+.badge-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background-color: #ff3e1d;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Avatar online status */
+.avatar-online::after {
+  content: "";
+  position: absolute;
+  bottom: 0;       /* stick to bottom */
+  right: 0;        /* stick to right */
+  width: 10px;     /* size of green dot */
+  height: 10px;
+  background-color: #28a745; /* green color */
+  border: 2px solid #fff;    /* white border so it looks clean */
+  border-radius: 50%;
+  box-sizing: content-box;
+}
+
+/* Ensure parent avatar is positioned relative */
+.avatar {
+  position: relative;
+  overflow: visible; /* important so the dot is fully visible */
+}
+
+.search-modal-overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  }
+  
+  .search-modal{
+    width: 600px;      /* increase width */
+    max-width: 95%;
+    height: 600px;     /* increase height */
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    overflow: hidden;
+  }
+  
+  .search-header{
+  display:flex;
+  align-items:center;
+  padding:15px;
+  border-bottom:1px solid #eee;
+  gap:10px;
+  }
+  
+  .search-header input{
+  flex:1;
+  border:none;
+  outline:none;
+  font-size:16px;
+  }
+  
+  .esc{
+  font-size:12px;
+  color:#999;
+  border:1px solid #ddd;
+  padding:2px 6px;
+  border-radius:4px;
+  }
+  
+  
+  
+  .search-result-item{
+  display:block;
+  padding:12px 15px;
+  text-decoration:none;
+  color:#444;
+  border-bottom:1px solid #f2f2f2;
+  }
+  
+  .search-result-item:hover{
+  background:#f8f8ff;
+  }
+  
+  .search-category{
+  font-size:11px;
+  color:#999;
+  }
+  
+  .search-name{
+  font-weight:500;
+  }
+
+  .search-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+  
+  .search-close {
+    cursor: pointer;
+    font-size: 18px;
+    color: #6b7280;
+    font-weight: 500;
+  }
+  
+  .search-close:hover {
+    color: #111827;
+  }
+
+  .search-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.25); /* background dim */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 120px;
+    z-index: 2000; /* IMPORTANT */
+  }
+
+  /* When navbar search is open, push sidebar behind */
+.navbar-search-show #layout-menu,
+.navbar-search-show .layout-menu {
+  z-index: 1 !important;
+}
+
+.search-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.25);
+
+  z-index: 9999;   /* 🔥 above sidebar */
+}
+
+
+
+/* =========================================
+   🔥 FORCE SIDEBAR BEHIND SEARCH MODAL
+   ========================================= */
+
+   body.navbar-search-show #layout-menu,
+   body.navbar-search-show .layout-menu {
+     z-index: 0 !important;
+   }
+   
+   body.navbar-search-show .layout-navbar {
+     z-index: 1 !important;
+   }
+
+   .search-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 120px;
+  z-index: 10000;
+}
+
+.search-modal-card {
+  width: 650px;
+  height: 600px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+
+.search-header {
+  display: flex;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.search-input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 16px;
+  margin-left: 8px;
+}
+
+.esc {
+  margin-right: 12px;
+  color: #777;
+  font-size: 13px;
+}
+
+.close-x {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* BODY */
+
+.search-body{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  padding:20px 30px;
+}
+
+.search-column h6 {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 8px;
+  margin-top: 16px;
+}
+
+.search-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.search-column li {
+  padding: 6px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.search-column li:hover {
+  color: #50A9E9;
+}
+
+.search-default {
+  padding: 16px;
+}
+
+.search-group {
+  margin-bottom: 16px;
+}
+
+.search-group-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #999;
+  margin-bottom: 6px;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #444;
+}
+
+.search-result-item:hover {
+  background: #f5f5f9;
+}
+
+.search-result-item i {
+  font-size: 18px;
+  color: #50A9E9;
+}
+
+/* No Results State */
+
+.search-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  color: #a1acb8;
+  font-size: 14px;
+}
+
+/* icon */
+.search-empty::before {
+  content: "\f52a";
+  font-family: "boxicons";
+  font-size: 40px;
+  margin-bottom: 10px;
+  color: #d9dee3;
+}
+
+/* optional description */
+.search-empty small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #b4bdc6;
+}
+
+
+
+/* LIGHT THEME */
+body.theme-light {
+  background-color: #f5f5f9;
+  color: #566a7f;
+}
+
+/* DARK THEME */
+body.theme-dark {
+  background-color: #1f1f2e;
+  color: #e5e7eb;
+}
+
+/* Example cards in dark mode */
+body.theme-dark .card {
+  background-color: #2a2a3b;
+  color: #e5e7eb;
+}
+
+/* Navbar dark */
+body.theme-dark .layout-navbar {
+  background-color: #2a2a3b;
+}
+
+/* Sidebar dark */
+body.theme-dark .layout-menu {
+  background-color: #1f1f2e;
+}
+
+/* Dropdown dark */
+body.theme-dark .dropdown-menu {
+  background-color: #2a2a3b;
+  color: #e5e7eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.theme-system {
+    background-color: #1f1f2e;
+    color: #e5e7eb;
+  }
+}
+
+.two-column-search{
+  display:flex;
+  gap:50px;
+  padding:10px;
+}
+
+.search-column{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+
+.search-group-title{
+  font-size:11px;
+  font-weight:600;
+  color:#a1acb8;
+  margin-bottom:8px;
+  letter-spacing:.5px;
+}
+
+.search-result-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:6px 8px;
+  border-radius:6px;
+  font-size:14px;
+  color:#566a7f;
+  text-decoration:none;
+}
+
+.search-result-item:hover{
+  background:#f5f5f9;
+}
+
+.search-group{
+  display:flex;
+  flex-direction:column;
+}
+/* Freeze background when search modal is open */
+body.no-scroll {
+  overflow: hidden;
+  height: 100vh;
+}

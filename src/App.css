@@ -4,31 +4,43 @@
   --cargo-blue: #50a9e9;
 }
 
+/* ===============================
+
+   🔹 FOOTER BASE
+=============================== */
+.footer {
+  font-size: 13px;
+}
+
 .footer {
   position: fixed;
   bottom: 0;
-  left: 250px;
-  width: calc(100% - 250px);
 
+  left: calc(250px + 24px);
+  width: calc(100% - 250px - 48px);
+
+  height: 45px;
   padding: 10px 20px;
-  font-size: 14px;
-  z-index: 1000;
 
   background: #ffffff;
   border-top: 1px solid #d9dee3;
 
-  transition: all 0.3s ease;
+  z-index: 1000;
+
+  transition: left 0.3s ease, width 0.3s ease;
 }
 
 .layout-wrapper.layout-menu-collapsed .footer {
-  left: 80px;
+  left: calc(80px + 24px);
+  width: calc(100% - 80px - 48px);
 }
 
 .layout-wrapper.layout-menu-collapsed
   .layout-menu.hovered
   + .layout-page
   .footer {
-  left: 250px;
+    left: calc(250px + 24px);
+    width: calc(100% - 250px - 48px);
 }
 
 .layout-wrapper.layout-menu-collapsed
